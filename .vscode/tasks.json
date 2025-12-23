@@ -1,0 +1,36 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Check Python",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-V"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Find venv python in parent",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$base = (Get-Location).Path; $parent = (Resolve-Path (Join-Path $base '..')).Path; $candidates = @((Join-Path $parent '.venv\\Scripts\\python.exe'),(Join-Path $parent 'venv\\Scripts\\python.exe'),(Join-Path $parent '.env\\Scripts\\python.exe'),(Join-Path $parent 'env\\Scripts\\python.exe')); $candidates | ForEach-Object { if (Test-Path $_) { Write-Output (\"FOUND: \" + $_) } else { Write-Output (\"MISS:  \" + $_) } }"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Find venv python in parent (fixed)",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$base=(Get-Location).Path; $parent=(Resolve-Path (Join-Path $base '..')).Path; $candidates=@((Join-Path $parent '.venv\\Scripts\\python.exe'),(Join-Path $parent 'venv\\Scripts\\python.exe'),(Join-Path $parent '.env\\Scripts\\python.exe'),(Join-Path $parent 'env\\Scripts\\python.exe')); foreach($p in $candidates){ if(Test-Path $p){ Write-Output ('FOUND: ' + $p) } else { Write-Output ('MISS:  ' + $p) } }"
+			],
+			"isBackground": false
+		}
+	]
+}
